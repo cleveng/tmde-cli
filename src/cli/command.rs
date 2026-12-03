@@ -4,7 +4,7 @@ use crate::generator::{FileType, GenerateTarget};
 
 #[derive(Parser)]
 #[command(name = "commands")]
-#[command(about = "A CLI tool with multiple command sets", version = "0.0.1")]
+#[command(about = "A CLI tool with multiple command sets", version = env!("CARGO_PKG_VERSION"))]
 pub struct Cli {
     #[command(subcommand)]
     pub command: Commands,
