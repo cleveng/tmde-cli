@@ -13,7 +13,7 @@ use crate::handler::domains::<@ data.name @>::{
 pub struct <@ data.capitalize_name @>Loader(AppState);
 
 impl <@ data.capitalize_name @>Loader {
-    /// Creates a new `AgentLoader` instance with the provided `state`.
+    /// Creates a new `<@ data.capitalize_name @>Loader` instance with the provided `state`.
     ///
     /// # Arguments
     ///
@@ -21,7 +21,7 @@ impl <@ data.capitalize_name @>Loader {
     ///
     /// # Returns
     ///
-    /// An instance of `AgentLoader` with the provided `state`.
+    /// An instance of `<@ data.capitalize_name @>Loader` with the provided `state`.
     pub fn new(state: AppState) -> Self {
         Self(state)
     }
@@ -30,9 +30,9 @@ impl <@ data.capitalize_name @>Loader {
     ///
     /// The query options allow filtering by id etc...
     ///
-    /// If the query options are not provided, the total number of agents will be returned.
+    /// If the query options are not provided, the total number of <@ data.plural_lower_name @> will be returned.
     ///
-    /// The result is an i64 representing the total number of agents.
+    /// The result is an i64 representing the total number of <@ data.plural_lower_name @>.
     ///
     /// Errors are logged and the function returns 0 if an error occurs.
     pub async fn total(&self, option: &<@ data.plural_name @>QueryOption) -> i64 {
@@ -115,7 +115,7 @@ impl <@ data.capitalize_name @>Loader {
 
     /// Retrieves an <@ data.name @> by id or user id from the database.
     ///
-    /// This asynchronous function returns an `<@ data.capitalize_name @>` object representing the agent
+    /// This asynchronous function returns an `<@ data.capitalize_name @>` object representing the <@ data.name @>
     /// by `id` or other field from the `<@ data.plural_lower_name @>` table where `deleted_at` is `NULL`.
     /// If the query fails, an error message is logged and the error is returned.
     ///
@@ -169,8 +169,8 @@ impl <@ data.capitalize_name @>Loader {
                 name: row.try_get::<String, _>("name")?,
             },
             Err(err) => {
-                log::error!("fetch agent by id err: {err}");
-                return Err(anyhow!("fetch agent by id err"));
+                log::error!("fetch <@ data.name @> by id err: {err}");
+                return Err(anyhow!("fetch <@ data.name @> by id err"));
             }
         };
 
@@ -217,8 +217,8 @@ impl <@ data.capitalize_name @>Loader {
         {
             Ok(value) => value.last_insert_id(),
             Err(err) => {
-                log::error!("execute store agent err: {err}");
-                return Err(anyhow!("execute store agent err: {err}"));
+                log::error!("execute store <@ data.name @> err: {err}");
+                return Err(anyhow!("execute store <@ data.name @> err: {err}"));
             }
         };
 
