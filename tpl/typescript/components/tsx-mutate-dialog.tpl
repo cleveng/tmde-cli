@@ -18,6 +18,7 @@ import { computed, defineComponent, inject, reactive, type Ref, ref } from 'vue'
 import { type <@ data.pascal_case_name @>Input, Update<@ data.pascal_case_name @>Document } from '@/generated/graphql'
 import { type API } from '/#/api'
 import { extractErrorMessage } from '@/plugins'
+import { hmacSha256Signer } from '@/utils/signer'
 
 export default defineComponent({
   name: '<@ data.capitalize_name @>MutateDialog',
@@ -100,9 +101,9 @@ export default defineComponent({
             timestamp: number
             sign: string
           }
-          const params = { ...rest, ...signed }
+          const input = { ...rest, ...signed }
 
-          const res = await mutation({ id: props.currentRow.id, input: params })
+          const res = await mutation({ id: props.currentRow.id, input })
           if (res.error) {
             const title = extractErrorMessage(res.error)
             message.error(title)

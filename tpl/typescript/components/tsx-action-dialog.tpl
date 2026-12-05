@@ -90,14 +90,14 @@ export default defineComponent({
         if (state.loading) return
         state.loading = true
 
-        const rest = { ..state.params }
+        const rest = { ...state.params }
 
         try {
           const signed = hmacSha256Signer.sign(rest) as {
             timestamp: number
             sign: string
           }
-          const params = { ...rest, ...signed }
+          const input = { ...rest, ...signed }
 
           const res = await mutation({ input })
           if (res.error) {
