@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useQuery } from '@urql/vue'
-import { Search, SlidersHorizontal } from 'lucide-vue-next'
+import { Search, SlidersHorizontal } from '@lucide/vue'
 import { useMessage } from 'naive-ui'
 import { computed, ref, watch, provide, reactive } from 'vue'
 

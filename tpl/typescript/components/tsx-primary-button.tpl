@@ -1,4 +1,4 @@
-import { Plus } from 'lucide-vue-next'
+import { Plus } from '@lucide/vue'
 import { NButton, NIcon } from 'naive-ui'
 import { defineComponent } from 'vue'
 
